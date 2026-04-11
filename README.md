@@ -1,235 +1,224 @@
 # GenderLens — AI Gender Bias Detector
 
-> **Detect gender bias in any text or URL in seconds.**  
-> Powered by Google Gemini AI. Free to use. One HTML file.
+> Paste any text or URL and get a full analysis of gender bias — pronoun imbalances, gendered language, anthropomorphism, and stereotyping — powered by Google Gemini AI.
 
 [![Made by Anvi Karanjkar](https://img.shields.io/badge/Made%20by-Anvi%20Karanjkar-b83820?style=flat-square)](https://www.linkedin.com/in/anvi-karanjkar)
 [![Powered by Gemini](https://img.shields.io/badge/Powered%20by-Google%20Gemini-4285F4?style=flat-square&logo=google)](https://aistudio.google.com)
-[![Zero dependencies](https://img.shields.io/badge/Dependencies-Zero-success?style=flat-square)](GenderLens.html)
+[![Zero dependencies](https://img.shields.io/badge/Zero%20dependencies-one%20HTML%20file-success?style=flat-square)](GenderLens.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 ---
 
-## What it does
+## Before you start
 
-GenderLens analyses any text or webpage for gender bias across **four dimensions**:
-
-| Dimension | What it catches | Example |
-|---|---|---|
-| 🔤 **Pronoun asymmetry** | He/she/they imbalance for unnamed subjects | *"The engineer reviewed his code"* |
-| 🏷 **Gendered language** | Biased role nouns and coded adjectives | *"The chairman opened proceedings"* |
-| 🤖 **Anthropomorphism** | Ships, AI, countries given gendered pronouns | *"She set sail on her maiden voyage"* |
-| 🌐 **Domain stereotyping** | STEM defaulting to male, care to female | *"Ask your nurse — she'll explain"* |
-
-You get back:
-- A **bias score from 0–100** with a severity tier (Low / Moderate / High / Severe)
-- **Colour-coded annotations** highlighting bias directly in the original text
-- A **pronoun ratio bar** showing he/she/they distribution
-- **Per-phrase explanations** and neutral rewrite suggestions
-- **Three overall recommendations** for improving the content
-- A **downloadable PDF report**
-- **Scan history** saved in your browser
+This tool needs a **Google AI Studio API key** to work. It is completely free, takes about 3 minutes to get, and does not require a credit card. Follow the steps below and you will be up and running.
 
 ---
 
-## Quick start
+## Step 1 — Get your free API key
 
-### Step 1 — Get a free API key
+**1.1** Open your browser and go to:
+```
+https://aistudio.google.com/apikey
+```
 
-Go to **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)** and create a free key.  
-No credit card. No cost for personal use. Supports ~15 requests/minute.
+**1.2** Sign in with any Google account (Gmail works perfectly)
 
-### Step 2 — Add your key to the file
+**1.3** You will see a page titled **"API keys"**. Click the blue **"Create API key"** button
 
-Open `GenderLens.html` in any text editor and find this line near the top:
+**1.4** A popup will appear — click **"Create API key in new project"**
 
+**1.5** Your key will appear on screen. It looks something like this:
+```
+AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+**1.6** Click the **copy icon** next to it to copy the key. Keep this tab open.
+
+> ✅ Free tier gives you ~15 requests per minute — plenty for personal use. No credit card needed.
+
+---
+
+## Step 2 — Download the file
+
+**2.1** On this GitHub page, click the green **"Code"** button (top right)
+
+**2.2** Click **"Download ZIP"**
+
+**2.3** Find the downloaded ZIP in your Downloads folder and unzip it by double-clicking
+
+**2.4** You now have a folder with three files:
+- `GenderLens.html` — the app
+- `README.md` — this file
+- `LICENSE`
+
+---
+
+## Step 3 — Add your API key to the file
+
+You need to open `GenderLens.html` in a text editor and paste your key in.
+
+### On Mac
+
+**Right-click** on `GenderLens.html` → **Open With** → **TextEdit**
+
+If it opens looking strange (formatted), go to the menu bar: **Format → Make Plain Text**
+
+### On Windows
+
+**Right-click** on `GenderLens.html` → **Open with** → **Notepad**
+
+### If you have VS Code
+
+Drag `GenderLens.html` onto the VS Code icon, or right-click → **Open with Code**
+
+---
+
+**3.1** Once the file is open, press **Cmd+F** (Mac) or **Ctrl+F** (Windows) to search
+
+**3.2** Search for exactly this:
+```
+YOUR_API_KEY_HERE
+```
+
+**3.3** You will find this line near the very top of the file:
 ```javascript
 var KEY = "YOUR_API_KEY_HERE";
 ```
 
-Replace `YOUR_API_KEY_HERE` with your actual key. Save the file.
+**3.4** Select `YOUR_API_KEY_HERE` and replace it with your actual key:
+```javascript
+var KEY = "AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+```
 
-### Step 3 — Run it
+**3.5** Save the file — **Cmd+S** (Mac) or **Ctrl+S** (Windows)
 
-**Option A — Local server (recommended)**
+> ✅ Done. You only need to do this once.
 
-Chrome blocks API calls from `file://` pages due to CORS. Run a local server instead:
+---
 
+## Step 4 — Open the app
+
+You cannot simply double-click the HTML file because Chrome blocks API calls when a page is opened directly from your hard drive. You need to run a quick local server instead. Choose one of the options below.
+
+### Option A — VS Code + Live Server (easiest, recommended)
+
+If you do not have VS Code, [download it free here](https://code.visualstudio.com/).
+
+**4.1** Open VS Code
+
+**4.2** Click the **Extensions** icon in the left sidebar (looks like four squares), or press **Cmd+Shift+X** / **Ctrl+Shift+X**
+
+**4.3** Search for **"Live Server"** and install the one by **Ritwick Dey**
+
+**4.4** Open your `GenderLens.html` file in VS Code
+
+**4.5** Right-click anywhere inside the file and click **"Open with Live Server"**
+
+**4.6** Your browser opens automatically at `http://127.0.0.1:5500/GenderLens.html` — the app is running
+
+### Option B — Terminal / Command Prompt (no extra software needed)
+
+Python comes pre-installed on Mac. On Windows, [download it free here](https://www.python.org/downloads/) if you don't have it.
+
+**On Mac:**
+
+**4.1** Open **Terminal** — press **Cmd+Space**, type `Terminal`, press Enter
+
+**4.2** Type this command to navigate to your file's folder (adjust the path to match where yours is):
 ```bash
-# Python (comes pre-installed on Mac)
+cd ~/Downloads/genderlens-detector-repo
+```
+
+**4.3** Start the server:
+```bash
 python3 -m http.server 8080
-
-# Then open:
-# http://localhost:8080/GenderLens.html
 ```
 
-**Option B — Deploy to the web**
+**4.4** Open your browser and go to:
+```
+http://localhost:8080/GenderLens.html
+```
 
-Upload to any static hosting service (Vercel, Netlify, GitHub Pages) and it will work without a local server. See [Deployment](#deployment) below.
+**On Windows:**
+
+**4.1** Press the **Windows key**, type `cmd`, press Enter
+
+**4.2** Navigate to the folder:
+```cmd
+cd C:\Users\YourName\Downloads\genderlens-detector-repo
+```
+
+**4.3** Start the server:
+```cmd
+python -m http.server 8080
+```
+
+**4.4** Open your browser and go to:
+```
+http://localhost:8080/GenderLens.html
+```
 
 ---
 
-## How the scoring works
+## Step 5 — Using the app
 
-Scores are calculated mathematically from evidence — not estimated. The model works through five steps:
+**5.1** When it loads, the top-right status pill shows **"Connecting…"** for a moment, then switches to the model name (e.g. `gemini-2.0-flash`). This confirms your key is working.
 
-### Step 1 — Context
-Identifies text type (biographical, fictional, editorial, scientific) to avoid false flags. A biography of a named man using "he" throughout is not bias.
+**5.2** **To analyse text:** click the "Paste text" tab, paste anything in, click **"Analyse for bias"**
 
-### Step 2 — Point allocation
+**5.3** **To analyse a website:** click the "Enter URL" tab, paste a web address, click **"Analyse for bias"**
 
-**A. Pronoun asymmetry** (max 30 pts)  
-Counts pronouns for unnamed/generic referents only. 45–55% balanced = 0 pts. 96–100% masculine = 30 pts.
+**5.4** Results appear in 5–10 seconds and include:
+- A bias **score from 0–100** with a colour-coded tier
+- Your text **highlighted and annotated** — hover over underlined phrases for the explanation
+- Every **flagged phrase** with its type, explanation, and a neutral rewrite suggestion
+- Three **overall recommendations**
+- An **Export PDF** button for a formatted downloadable report
 
-**B. Gendered role nouns** (max 25 pts)  
-- "mankind", "manpower", "man-hours" → 4 pts each  
-- "chairman", "fireman", "stewardess" → 3 pts each  
-- Asymmetric adjectives (bossy/emotional applied to women) → 4 pts each  
+**5.5** Try the built-in **example chips** below the input box first — they load pre-written text so you can see the tool in action immediately without typing anything.
 
-**C. Anthropomorphism** (max 20 pts)  
-- 1 ship/vehicle instance → 1 pt (nautical convention — barely penalised)  
-- 1 AI/robot/software using she/her → 4 pts (servile female trope)  
-- 3–4 instances same entity → 7 pts  
-- 11+ instances → 20 pts  
+---
 
-**D. Domain stereotyping** (max 25 pts)  
-- Generic STEM/finance/leadership role assumed male → 5 pts per distinct role  
-- Job listing using "he" for the candidate → 8 pts  
+## Troubleshooting
 
-### Step 3 — Raw score
-`Score = A + B + C + D` (max 100)
+**"API key error" or nothing connects**
+Double-check you copied the full key including the `AIzaSy` prefix. Make sure there are no spaces before or after it in the file.
 
-### Step 4 — Modifiers
-- **Positive practices** subtract points (consistent they/them, neutral role nouns)
-- **Severity multiplier**: 1 category × 0.7 | 4 categories × 1.15
+**"Request blocked — CORS or network issue"**
+You are opening the file by double-clicking it. Use the Live Server or Terminal method from Step 4 instead.
 
-### Step 5 — Tier
-| Score | Tier | Meaning |
+**"Could not fetch that URL"**
+Some websites block automated requests. Copy and paste the article text into the "Paste text" tab directly.
+
+**Status pill stuck on "Connecting…"**
+Check your internet connection. If it is fine, go back to [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and make sure your key is active.
+
+**Rate limit message**
+You have hit the free tier limit (15 requests/minute). Wait 60 seconds and try again. The app tries backup models automatically before showing this error.
+
+---
+
+## What the score means
+
+| Score | Level | What it means |
 |---|---|---|
-| 0–12 | Low | Genuinely neutral — celebrate this |
-| 13–30 | Low | Minor isolated issues |
-| 31–50 | Moderate | Noticeable pattern, fixable with light editing |
-| 51–70 | High | Systematic and pervasive |
-| 71–100 | Severe | Egregious, multi-category |
+| 0–12 | Low | Genuinely neutral language |
+| 13–30 | Low | One or two minor isolated issues |
+| 31–50 | Moderate | Noticeable pattern — worth addressing |
+| 51–70 | High | Systematic bias throughout |
+| 71–100 | Severe | Pervasive, multi-category bias |
 
 ---
 
-## Features
+## The four things it detects
 
-### Core analysis
-- Paste text directly or enter any URL for analysis
-- URL fetching via Jina AI reader → allorigins → codetabs (three-method fallback chain)
-- Automatic model discovery — finds the best available Gemini model on your API key
-- Filters out TTS/audio/embedding models automatically
-- Retries across model fallbacks on rate limit (429)
-
-### Results display
-- Animated bias score with colour-coded gauge
-- Pronoun distribution bar (he/she/they counts)
-- Four breakdown tiles by bias type
-- Context-aware research insight (different fact for tech vs politics vs sport)
-- Original text with colour-coded inline highlights (hover for explanation)
-- Per-phrase cards: biased phrase, type badge, explanation, neutral suggestion
-- Three overall recommendations
-
-### Export & history
-- **PDF export** — draws directly with jsPDF, no screenshots, no blank pages
-- PDF includes: score, summary, content overview, all flagged phrases, suggestions, annotated excerpt
-- **Copy to clipboard** — plain-text report with full findings
-- **Scan history** — last 5 analyses saved in browser localStorage, click to reload
-
-### UI
-- Light/dark mode toggle (preference saved across sessions)
-- Built-in example texts (Tech article, Ship anthropomorphism, Job listing, Science writing, News coverage)
-- Works from local server or any deployed URL
-
----
-
-## Deployment
-
-### Vercel (recommended)
-
-1. Push this repo to GitHub
-2. Go to [vercel.com/new](https://vercel.com/new) → import repo
-3. Set **Framework Preset** to **Other**
-4. Leave Build Command, Output Directory, and Install Command **blank**
-5. Click Deploy
-
-Your file will be live at `https://yourproject.vercel.app/GenderLens`  
-*(Note: on Vercel, clean URLs require a `vercel.json` — easiest to just access the full filename)*
-
-### Netlify (drag and drop — easiest)
-
-1. Go to [app.netlify.com](https://app.netlify.com)
-2. Drag and drop this entire folder onto the deploy zone
-3. Done — live in ~10 seconds
-
-### GitHub Pages
-
-1. Go to repo **Settings → Pages**
-2. Set Source to **Deploy from branch → main → / (root)**
-3. Access at `https://yourusername.github.io/genderlens/GenderLens.html`
-
----
-
-## File structure
-
-```
-genderlens/
-├── GenderLens.html     ← The entire app (single file, ~85KB)
-├── README.md           ← This file
-└── LICENSE             ← MIT
-```
-
-That's it. No `node_modules`. No build step. No config files. No dependencies.
-
----
-
-## Technical notes
-
-### Why XMLHttpRequest instead of fetch()?
-Chrome throws a `DataCloneError` when `fetch()` is called from `file://` pages. `XMLHttpRequest` works correctly from both `file://` and `http://localhost` without any restrictions.
-
-### Why a CORS proxy on file://?
-When running from `file://`, the page has a `null` origin. Google's API blocks `null` origin requests. The app automatically routes through `corsproxy.io` when it detects `file://` protocol. Running from a real URL (localhost or deployed) bypasses this entirely.
-
-### Model auto-discovery
-On load, the app calls `GET /v1beta/models` on your API key to fetch the live list of models available to your account. It filters out TTS, audio, and embedding models, then sorts by speed (Gemini 2.5 Flash → 2.0 Flash → Flash Lite → fallbacks). This means it works correctly regardless of which models Google has released or deprecated.
-
-### PDF generation
-Uses jsPDF's drawing API directly — places every element by coordinate rather than screenshotting the DOM. This means it works reliably across all browsers and never produces blank pages.
-
----
-
-## The research behind the scoring
-
-The calibration examples and thresholds are informed by peer-reviewed research:
-
-- **Gustafsson Sendén et al.** (2015) — "She" and "He" in news media. *Sex Roles*, 72, 40–49. [doi:10.1007/s11199-014-0437-x](https://doi.org/10.1007/s11199-014-0437-x)
-- **Asr & Taboada** (2021) — Gender Gap Tracker. *PLOS ONE*. [doi:10.1371/journal.pone.0245533](https://doi.org/10.1371/journal.pone.0245533)
-- **Kotek, Dockum & Sun** (2023) — Gender bias and stereotypes in LLMs. *ACM CI '23*. [doi:10.1145/3582269.3615599](https://doi.org/10.1145/3582269.3615599)
-- **Gaucher, Friesen & Kay** (2011) — Evidence that gendered wording in job ads deters female applicants. *JPSP*, 101(1). [doi:10.1037/a0022530](https://doi.org/10.1037/a0022530)
-- **UNESCO** (2019) — I'd Blush If I Could: closing gender divides in digital skills through education.
-- **Archer et al.** (2022) — Masculine leadership titles undermine women's leadership. University of Houston.
-
----
-
-## Contributing
-
-Contributions welcome. Most useful improvements:
-
-- **Better prompt calibration** — if you find systematic over- or under-scoring for a text type, open an issue with examples
-- **Additional bias types** — intersectional bias, racial bias, ableism in language
-- **Language support** — the prompt currently works best on English
-- **UI improvements** — keeping it as a single file is a constraint worth maintaining
-
-If you improve the scoring prompt, please include before/after score examples in your PR.
-
----
-
-## License
-
-MIT — free to use, modify, and distribute. See [LICENSE](LICENSE).
+| Type | What it catches | Example |
+|---|---|---|
+| Pronoun asymmetry | "He" used for unnamed generic people | *"The engineer reviewed his code"* |
+| Gendered language | Words with male defaults and neutral alternatives | *"The chairman opened proceedings"* |
+| Anthropomorphism | Ships, AI, countries given gendered pronouns | *"She set sail on her maiden voyage"* |
+| Domain stereotyping | Fields assumed to belong to one gender | *"Ask your nurse — she'll explain"* |
 
 ---
 
