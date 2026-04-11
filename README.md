@@ -1,224 +1,228 @@
 # GenderLens — AI Gender Bias Detector
 
-> Paste any text or URL and get a full analysis of gender bias — pronoun imbalances, gendered language, anthropomorphism, and stereotyping — powered by Google Gemini AI.
+> Paste any text or website URL and get a detailed report on gender bias — score, highlighted phrases, and rewrite suggestions. Powered by Google's free Gemini AI.
 
 [![Made by Anvi Karanjkar](https://img.shields.io/badge/Made%20by-Anvi%20Karanjkar-b83820?style=flat-square)](https://www.linkedin.com/in/anvi-karanjkar)
 [![Powered by Gemini](https://img.shields.io/badge/Powered%20by-Google%20Gemini-4285F4?style=flat-square&logo=google)](https://aistudio.google.com)
-[![Zero dependencies](https://img.shields.io/badge/Zero%20dependencies-one%20HTML%20file-success?style=flat-square)](GenderLens.html)
+[![Zero dependencies](https://img.shields.io/badge/Dependencies-Zero-success?style=flat-square)](GenderLens.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 ---
 
-## Before you start
+## What does it do?
 
-This tool needs a **Google AI Studio API key** to work. It is completely free, takes about 3 minutes to get, and does not require a credit card. Follow the steps below and you will be up and running.
+GenderLens analyses text for four types of gender bias:
 
----
+- **Pronoun imbalance** — e.g. using "he" for every unnamed engineer or scientist
+- **Gendered words** — e.g. "chairman", "mankind", "manpower"
+- **Anthropomorphism** — e.g. calling a ship or AI assistant "she"
+- **Domain stereotyping** — e.g. assuming nurses are female, CEOs are male
 
-## Step 1 — Get your free API key
-
-**1.1** Open your browser and go to:
-```
-https://aistudio.google.com/apikey
-```
-
-**1.2** Sign in with any Google account (Gmail works perfectly)
-
-**1.3** You will see a page titled **"API keys"**. Click the blue **"Create API key"** button
-
-**1.4** A popup will appear — click **"Create API key in new project"**
-
-**1.5** Your key will appear on screen. It looks something like this:
-```
-AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-```
-
-**1.6** Click the **copy icon** next to it to copy the key. Keep this tab open.
-
-> ✅ Free tier gives you ~15 requests per minute — plenty for personal use. No credit card needed.
+It gives you a **score from 0–100**, colour-coded highlights in the original text, an explanation for every flagged phrase, and neutral rewrite alternatives.
 
 ---
 
-## Step 2 — Download the file
+## How to set it up
 
-**2.1** On this GitHub page, click the green **"Code"** button (top right)
-
-**2.2** Click **"Download ZIP"**
-
-**2.3** Find the downloaded ZIP in your Downloads folder and unzip it by double-clicking
-
-**2.4** You now have a folder with three files:
-- `GenderLens.html` — the app
-- `README.md` — this file
-- `LICENSE`
+There are **two ways** to use GenderLens. Pick whichever suits you.
 
 ---
 
-## Step 3 — Add your API key to the file
+### Way 1 — Open it on your laptop (no hosting needed)
 
-You need to open `GenderLens.html` in a text editor and paste your key in.
+This is the easiest way to try it out.
 
-### On Mac
+#### Step 1 — Download this project
 
-**Right-click** on `GenderLens.html` → **Open With** → **TextEdit**
+Click the green **Code** button at the top of this page → **Download ZIP**.
 
-If it opens looking strange (formatted), go to the menu bar: **Format → Make Plain Text**
-
-### On Windows
-
-**Right-click** on `GenderLens.html` → **Open with** → **Notepad**
-
-### If you have VS Code
-
-Drag `GenderLens.html` onto the VS Code icon, or right-click → **Open with Code**
+Unzip the folder somewhere on your computer.
 
 ---
 
-**3.1** Once the file is open, press **Cmd+F** (Mac) or **Ctrl+F** (Windows) to search
+#### Step 2 — Get a free API key from Google AI Studio
 
-**3.2** Search for exactly this:
-```
-YOUR_API_KEY_HERE
-```
+GenderLens uses Google's Gemini AI to analyse text. You need a free API key to connect to it.
 
-**3.3** You will find this line near the very top of the file:
+1. Go to **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)**
+2. Sign in with any Google account (Gmail works fine)
+3. Click **Create API key**
+4. A long string of letters and numbers will appear — copy the whole thing
+
+> Keep this key private. Don't share it or post it publicly.
+
+---
+
+#### Step 3 — Add your key to the file
+
+Open `GenderLens.html` in a text editor and paste your key in.
+
+**On Mac — using TextEdit:**
+1. Right-click `GenderLens.html` → **Open With** → **TextEdit**
+2. Press **Cmd + F**, search for: `YOUR_API_KEY_HERE`
+3. Replace it with your actual API key
+4. Press **Cmd + S** to save
+
+**On Windows — using Notepad:**
+1. Right-click `GenderLens.html` → **Open With** → **Notepad**
+2. Press **Ctrl + F**, search for: `YOUR_API_KEY_HERE`
+3. Replace it with your actual API key
+4. Press **Ctrl + S** to save
+
+**Using VS Code:**
+1. Open the folder in VS Code
+2. Press **Ctrl + F** (or **Cmd + F** on Mac), search for `YOUR_API_KEY_HERE`
+3. Replace it with your key and save
+
+The line you are editing looks like this:
+
 ```javascript
 var KEY = "YOUR_API_KEY_HERE";
 ```
 
-**3.4** Select `YOUR_API_KEY_HERE` and replace it with your actual key:
+After editing it should look like this (your key will be different):
+
 ```javascript
 var KEY = "AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
 ```
 
-**3.5** Save the file — **Cmd+S** (Mac) or **Ctrl+S** (Windows)
-
-> ✅ Done. You only need to do this once.
-
 ---
 
-## Step 4 — Open the app
+#### Step 4 — Run it
 
-You cannot simply double-click the HTML file because Chrome blocks API calls when a page is opened directly from your hard drive. You need to run a quick local server instead. Choose one of the options below.
-
-### Option A — VS Code + Live Server (easiest, recommended)
-
-If you do not have VS Code, [download it free here](https://code.visualstudio.com/).
-
-**4.1** Open VS Code
-
-**4.2** Click the **Extensions** icon in the left sidebar (looks like four squares), or press **Cmd+Shift+X** / **Ctrl+Shift+X**
-
-**4.3** Search for **"Live Server"** and install the one by **Ritwick Dey**
-
-**4.4** Open your `GenderLens.html` file in VS Code
-
-**4.5** Right-click anywhere inside the file and click **"Open with Live Server"**
-
-**4.6** Your browser opens automatically at `http://127.0.0.1:5500/GenderLens.html` — the app is running
-
-### Option B — Terminal / Command Prompt (no extra software needed)
-
-Python comes pre-installed on Mac. On Windows, [download it free here](https://www.python.org/downloads/) if you don't have it.
+> **Why can't I just double-click the file?** Chrome blocks API calls from files opened directly off your computer. Running a local server (below) fixes this in about 10 seconds.
 
 **On Mac:**
 
-**4.1** Open **Terminal** — press **Cmd+Space**, type `Terminal`, press Enter
-
-**4.2** Type this command to navigate to your file's folder (adjust the path to match where yours is):
-```bash
-cd ~/Downloads/genderlens-detector-repo
-```
-
-**4.3** Start the server:
-```bash
-python3 -m http.server 8080
-```
-
-**4.4** Open your browser and go to:
-```
-http://localhost:8080/GenderLens.html
-```
+1. Open **Terminal** — press `Cmd + Space`, type `Terminal`, press Enter
+2. Type `cd ` (with a space), then drag the GenderLens folder into the Terminal window — the path fills in automatically
+3. Press Enter, then run:
+   ```
+   python3 -m http.server 8080
+   ```
+4. Open Chrome and go to: `http://localhost:8080/GenderLens.html`
 
 **On Windows:**
 
-**4.1** Press the **Windows key**, type `cmd`, press Enter
+1. Open **Command Prompt** — press Windows key, type `cmd`, press Enter
+2. Navigate to the folder:
+   ```
+   cd C:\Users\YourName\Downloads\genderlens
+   ```
+3. Run:
+   ```
+   python -m http.server 8080
+   ```
+4. Open Chrome and go to: `http://localhost:8080/GenderLens.html`
 
-**4.2** Navigate to the folder:
-```cmd
-cd C:\Users\YourName\Downloads\genderlens-detector-repo
-```
+**Using VS Code (easiest option):**
 
-**4.3** Start the server:
-```cmd
-python -m http.server 8080
-```
-
-**4.4** Open your browser and go to:
-```
-http://localhost:8080/GenderLens.html
-```
-
----
-
-## Step 5 — Using the app
-
-**5.1** When it loads, the top-right status pill shows **"Connecting…"** for a moment, then switches to the model name (e.g. `gemini-2.0-flash`). This confirms your key is working.
-
-**5.2** **To analyse text:** click the "Paste text" tab, paste anything in, click **"Analyse for bias"**
-
-**5.3** **To analyse a website:** click the "Enter URL" tab, paste a web address, click **"Analyse for bias"**
-
-**5.4** Results appear in 5–10 seconds and include:
-- A bias **score from 0–100** with a colour-coded tier
-- Your text **highlighted and annotated** — hover over underlined phrases for the explanation
-- Every **flagged phrase** with its type, explanation, and a neutral rewrite suggestion
-- Three **overall recommendations**
-- An **Export PDF** button for a formatted downloadable report
-
-**5.5** Try the built-in **example chips** below the input box first — they load pre-written text so you can see the tool in action immediately without typing anything.
+1. Install the **Live Server** extension (search for it in the Extensions tab)
+2. Open `GenderLens.html` in VS Code
+3. Click **Go Live** in the bottom right corner of VS Code
+4. It opens automatically in your browser — done
 
 ---
 
-## Troubleshooting
+#### Step 5 — Start analysing
 
-**"API key error" or nothing connects**
-Double-check you copied the full key including the `AIzaSy` prefix. Make sure there are no spaces before or after it in the file.
+You should now see GenderLens in your browser.
 
-**"Request blocked — CORS or network issue"**
-You are opening the file by double-clicking it. Use the Live Server or Terminal method from Step 4 instead.
-
-**"Could not fetch that URL"**
-Some websites block automated requests. Copy and paste the article text into the "Paste text" tab directly.
-
-**Status pill stuck on "Connecting…"**
-Check your internet connection. If it is fine, go back to [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and make sure your key is active.
-
-**Rate limit message**
-You have hit the free tier limit (15 requests/minute). Wait 60 seconds and try again. The app tries backup models automatically before showing this error.
+- **Paste text** tab: paste any article, job listing, or copy and click **Analyse for bias**
+- **Enter URL** tab: paste a link to any webpage (e.g. a Wikipedia article) and it will fetch and analyse it automatically
+- Try the **example buttons** (Tech article, Job listing, etc.) to see it work right away without pasting anything
 
 ---
 
-## What the score means
+### Way 2 — Deploy it online so others can use it
 
-| Score | Level | What it means |
+If you want to share GenderLens via a link, deploy it for free on Vercel.
+
+> Complete Steps 2 and 3 above first (getting and adding the API key).
+
+1. Push this project to a GitHub repo
+2. Create a free account at **[vercel.com](https://vercel.com)**
+3. Go to **[vercel.com/new](https://vercel.com/new)** → import your repo
+4. Set **Framework Preset** to **Other**
+5. Leave Build Command, Output Directory, and Install Command **completely blank**
+6. Click **Deploy**
+
+Your GenderLens will be live at `https://yourproject.vercel.app`. The `vercel.json` in this repo handles routing automatically.
+
+**Alternatively — Netlify drag and drop (even easier, no GitHub needed):**
+
+1. Go to **[app.netlify.com](https://app.netlify.com)**
+2. Drag the entire project folder onto the page
+3. It's live in about 10 seconds
+
+---
+
+## What you get in the results
+
+| Section | What it shows |
+|---|---|
+| **Score (0–100)** | How biased the text is, with a severity tier |
+| **About this text** | Plain-English summary of what the content is about |
+| **Bias summary** | What specifically drove the score |
+| **Pronoun ratio** | Visual bar showing he / she / they counts |
+| **Flagged phrases** | Every biased phrase with an explanation and neutral rewrite |
+| **Recommendations** | Three specific things to change |
+| **Annotated text** | Original text with bias colour-highlighted |
+| **Export PDF** | Download a formatted report to share |
+
+---
+
+## Score guide
+
+| Score | Tier | What it means |
 |---|---|---|
-| 0–12 | Low | Genuinely neutral language |
-| 13–30 | Low | One or two minor isolated issues |
-| 31–50 | Moderate | Noticeable pattern — worth addressing |
-| 51–70 | High | Systematic bias throughout |
-| 71–100 | Severe | Pervasive, multi-category bias |
+| 0–12 | 🟢 Low | Genuinely neutral — good writing |
+| 13–30 | 🟢 Low | One or two minor issues |
+| 31–50 | 🟡 Moderate | Noticeable pattern, fixable with light editing |
+| 51–70 | 🟠 High | Systematic and pervasive |
+| 71–100 | 🔴 Severe | Egregious, multiple categories at once |
 
 ---
 
-## The four things it detects
+## Common problems
 
-| Type | What it catches | Example |
-|---|---|---|
-| Pronoun asymmetry | "He" used for unnamed generic people | *"The engineer reviewed his code"* |
-| Gendered language | Words with male defaults and neutral alternatives | *"The chairman opened proceedings"* |
-| Anthropomorphism | Ships, AI, countries given gendered pronouns | *"She set sail on her maiden voyage"* |
-| Domain stereotyping | Fields assumed to belong to one gender | *"Ask your nurse — she'll explain"* |
+**"Network error" or "Blocked"**  
+You opened the file directly (address bar shows `file://`). Run the local server as in Step 4.
+
+**"Invalid API key"**  
+Check you copied the full key with no extra spaces. Verify at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+
+**"Rate limit hit"**  
+The free Gemini tier allows ~15 requests per minute. Wait 30 seconds and try again.
+
+**URL tab can't fetch the page**  
+Some sites block automated access. Copy and paste the text manually into the Paste text tab instead.
+
+---
+
+## Files in this repo
+
+```
+genderlens/
+├── GenderLens.html   ← The entire app (one file, ~85KB)
+├── vercel.json       ← Routes the root URL to the app on Vercel
+├── README.md         ← This file
+└── LICENSE           ← MIT
+```
+
+No `node_modules`. No build step. No framework. Just one HTML file.
+
+---
+
+## Related
+
+**[The Language of Bias](https://github.com/anvikaranjkar/genderlens)** — An interactive educational guide to gender bias in language: what it is, the four pillars, media statistics, real examples, a quiz, and a full A–Z glossary.
+
+---
+
+## License
+
+MIT — free to use, modify, and share.
 
 ---
 
