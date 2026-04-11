@@ -88,39 +88,19 @@ var KEY = "AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
 ---
 
-#### Step 4 — Run it
+#### Step 4 — Open it in Chrome
 
-> **Why can't I just double-click the file?** Chrome blocks API calls from files opened directly off your computer. Running a local server (below) fixes this in about 10 seconds.
+**Just double-click `GenderLens.html`.** Chrome will open it and it will work.
 
-**On Mac:**
+> The app automatically detects when it's running from a local file and routes API calls through a proxy to get around Chrome's restrictions. You'll see a small blue notice bar at the top — that's normal and means it's working correctly.
 
-1. Open **Terminal** — press `Cmd + Space`, type `Terminal`, press Enter
-2. Type `cd ` (with a space), then drag the GenderLens folder into the Terminal window — the path fills in automatically
-3. Press Enter, then run:
-   ```
-   python3 -m http.server 8080
-   ```
-4. Open Chrome and go to: `http://localhost:8080/GenderLens.html`
+No Python, no Terminal, no extra setup needed.
 
-**On Windows:**
+**If analysis still fails after opening directly** (rare), you can run a local server as a fallback:
 
-1. Open **Command Prompt** — press Windows key, type `cmd`, press Enter
-2. Navigate to the folder:
-   ```
-   cd C:\Users\YourName\Downloads\genderlens
-   ```
-3. Run:
-   ```
-   python -m http.server 8080
-   ```
-4. Open Chrome and go to: `http://localhost:8080/GenderLens.html`
-
-**Using VS Code (easiest option):**
-
-1. Install the **Live Server** extension (search for it in the Extensions tab)
-2. Open `GenderLens.html` in VS Code
-3. Click **Go Live** in the bottom right corner of VS Code
-4. It opens automatically in your browser — done
+- **Mac:** Open Terminal, drag the folder into it, run `python3 -m http.server 8080`, then open `http://localhost:8080/GenderLens.html`
+- **Windows:** Open Command Prompt, navigate to the folder, run `python -m http.server 8080`, then open `http://localhost:8080/GenderLens.html`
+- **VS Code:** Install the Live Server extension, open the file, click **Go Live**
 
 ---
 
